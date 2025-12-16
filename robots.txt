@@ -1,0 +1,26 @@
+User-agent: Yandex
+Disallow: /admts/
+Disallow: /css/
+Disallow: /fonts/
+Disallow: /handlers/
+Disallow: /img/
+Disallow: /include/
+Disallow: /js/
+Disallow: /locale/
+Disallow: /pagination/
+Disallow: /sessions/
+Host: bali.codejs.pro
+
+User-agent: *
+Disallow: /admts/
+Disallow: /css/
+Disallow: /fonts/
+Disallow: /handlers/
+Disallow: /img/
+Disallow: /include/
+Disallow: /js/
+Disallow: /locale/
+Disallow: /pagination/
+Disallow: /sessions/
+
+Sitemap: https://tostudy.pro/sitemap.xml

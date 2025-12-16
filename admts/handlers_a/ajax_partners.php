@@ -1,0 +1,86 @@
+<?php
+/* С нами работают
+------------------------------------------------------- */
+if ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest') {
+	include_once '../include_a/config.inc.php';
+	include_once '../include_a/db.php';
+	header("Cache-Control: no-store"); //полный запрет кэширования
+	header("Content-Type: text/html; charset=utf-8");
+	
+	if($_SESSION['profile'] != 'admin') {
+		$error['name'] = 'error';
+		$error['error'] = 'Авторизуйтесь';
+		exit(json_encode($error));
+	}
+	
+	
+	if ($_POST['action'] == 'add' || $_POST['action'] == 'edit') {
+		$partner_link = mysqli_real_escape_string($link, trim($_POST['partner_link']));
+		$img = mysqli_real_escape_string($link, trim($_POST['img']));
+	}
+	
+	
+	/* Новый вопрос
+	------------------------------------------------------- */
+	if ($_POST['action'] == 'add') {		
+		
+		$insert = "INSERT INTO `tbl_partners` VALUES (NULL, '$partner_link', '$img') ";
+		$query = mysqli_query($link, $insert);
+		$id = mysqli_insert_id($link);
+		mysqli_close($link);
+		
+		if ($query) {
+			$error['name'] = 'success';
+			$error['id'] = $id;
+			exit(json_encode($error));
+		} else {
+			$error["name"] = "error";
+			$error["error"] = 'Возникла ошибка';
+			exit(json_encode($error));
+		}
+	} //END 'add'
+	
+	
+	/* Редактирование партнера
+	------------------------------------------------------- */
+	if ($_POST['action'] == 'edit') {
+		
+		$update = "UPDATE 
+		                  `tbl_partners`
+					  SET 
+						  `col_link` = '$partner_link',
+						  `col_img` = '$img'
+					WHERE 
+					      `col_id` = ". (int)$_POST['id'];
+		$query = mysqli_query($link, $update);
+		mysqli_close($link);
+
+		if ($query) {
+			$error['name'] = 'success';
+			exit(json_encode($error));
+		} else {
+			$error['name'] = 'error';
+			$error['error'] = 'Возникла ошибка';
+			exit(json_encode($error));
+		}
+	} //END 'edit'
+	
+	
+	/* Удаление партнера
+	------------------------------------------------------- */
+	if ($_POST['action'] == 'delete') {
+		
+		$delete = "DELETE FROM `tbl_partners` WHERE `col_id` = ". (int)$_POST['id'] ;
+		$query = mysqli_query($link, $delete);
+		mysqli_close($link);
+
+		if ($query) {
+			$error['name'] = 'success';
+			exit(json_encode($error));
+		} else {
+			$error['name'] = 'error';
+			$error['error'] = 'Возникла ошибка';
+			exit(json_encode($error));
+		}
+	} //END 'delete'
+}
